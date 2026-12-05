@@ -2,8 +2,6 @@
 
 A command-line password manager written in Python. It provides a master-password login, secure password generation, encrypted storage of saved logins, and password strength analysis.
 
-> **Note:** This is an educational project. For protecting real credentials, prefer a well-audited manager such as Bitwarden or KeePassXC.
-
 ## Features
 
 - **Secure login system:** a master password protects the vault. It is never stored; it is used to derive the encryption key.
@@ -107,24 +105,6 @@ The **health report** also flags:
 - Passwords reused across multiple accounts
 - Passwords not changed in over 180 days
 - A summary count per strength level
-
-## Limitations
-
-- The strength estimator is heuristic and can overrate some predictable patterns, such as common character substitutions (`Tr0ub4dor&3`). A library like [zxcvbn](https://github.com/dropbox/zxcvbn) would be more accurate.
-- Revealed passwords are printed to the terminal; there is no clipboard integration.
-- There is no inactivity auto-lock.
-- The common-password list is a small built-in sample, not a full breach database.
-- Python cannot reliably wipe secrets from memory, so a compromised machine (for example, one with malware) can still expose them.
-
-## Possible improvements
-
-- Copy-to-clipboard with automatic clearing
-- Inactivity auto-lock
-- zxcvbn-based strength scoring
-- Check against known breached passwords (e.g. via k-anonymity APIs)
-- Passphrase generation
-- Import and export (CSV)
-- A desktop GUI (for example with Tkinter)
 
 ## Project structure
 
